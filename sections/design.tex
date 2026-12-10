@@ -1,0 +1,176 @@
+\section{Experimental Methodology}
+\label{sec:design}
+
+\subsection{Description construction and dataset extension}
+\label{sec:constructions}
+
+We extended SAVAGE with short, medium and long rewrites of each exhibition description. The rewrites retain the exhibition and room identifiers, so each version can be paired with the same scene and used with the original benchmark splits.
+
+We used Qwen3.5-9B to generate the three versions together for each artwork room. We instructed the generator to preserve information about every displayed artwork, reduce repetition and include progressively more detail. The short version focused on the main subjects and actions, the medium version added context, and the long version aimed to retain nearly all the original information. We accepted three distinct, nonempty texts with increasing Qwen token counts, each no longer than its source room text by that measure. These checks established structural validity and length ordering. Factual fidelity and complete artwork preservation would require independent assessment.
+
+We used the same generator and construction procedure for the training, validation and test rewrites. We split the generated room texts into sentences using a period-based rule and assembled each exhibition in the original room order, with the original lobby summary first. Supplementary Sect.~S1 documents the generation settings and segmentation rule.
+
+The 30{,}000 rewrites cover all 10{,}000 exhibitions, including 7,000 training, 1,000 validation and 2,000 test exhibitions. All 55{,}229 artwork rooms have accepted rewrites, including 23 completed through additional attempts, with no fallbacks. In 332 rooms, the accepted long rewrite reproduces the original text after assembly. Every complete exhibition rewrite differs from its original.
+
+We measured length for each complete description, including the lobby and all artwork rooms. We counted characters and Qwen tokens in the assembled text without truncation. For the sentence count, we used the stored entries, including separate headers and transitions. The retrieval experiments use CLIP visible-token counts to measure what HM3's text encoder sees after applying its token limit to each sentence (Sect.~\ref{sec:source}).
+
+The short and medium rewrites are concentrated at lower lengths, while the long rewrites overlap substantially with the originals across exhibitions (Fig.~\ref{fig:description-lengths}). The medians in Table~\ref{tab:description-lengths} summarize those differences. Within each exhibition, all three rewrites are shorter than the original by every measure. The median paired reductions in Qwen tokens are 83.4\%, 65.9\% and 15.7\% for short, medium and long, respectively. For long rewrites, the median paired reduction in stored sentences is 32.4\%, about twice the reduction in Qwen tokens.
+
+\begin{table}[!htbp]
+\caption{Median length of complete SAVAGE descriptions, including the lobby, across 10{,}000 exhibitions per variant. Counts are rounded to whole units.}
+\label{tab:description-lengths}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variant & Characters & Qwen tokens & Stored sentences \\
+\midrule
+Original & 20{,}500 & 4{,}398 & 152 \\
+Short & 3{,}542 & 733 & 24 \\
+Medium & 7{,}234 & 1{,}501 & 36 \\
+Long & 17{,}137 & 3{,}657 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/savage-descriptions/description_length_distributions_linear}
+\caption{Length distributions of complete SAVAGE descriptions, including the lobby, for all 10{,}000 exhibitions in each variant. (A) Character counts in bins of 1,000 characters. (B) Qwen3.5-9B token counts in bins of 200 tokens. Within each panel, variants share bin boundaries and frequencies are shown on a linear scale.}
+\label{fig:description-lengths}
+\end{figure}
+
+To examine how shortening affects retrieval, we used random sentence deletion as an experimental control. Rewriting can combine or rephrase information from several sentences, while deletion preserves the wording of each sentence it keeps. For each target length, we sampled original sentences uniformly without replacement in each artwork room. We retained as many sentences as the corresponding rewrite contained, up to the number available in the original, and kept them in their original order. We also retained the lobby summary. The resulting number of sentences in each room sets the budget for the controlled selection policies in Sect.~\ref{sec:source}.
+
+\begin{samepage}
+The second artwork room of test exhibition 8035 illustrates how the two constructions use the same sentence budget. Its original description contains twelve sentences and 272 visible tokens (Sect.~\ref{sec:source}). The short rewrite and the fixed random deletion draw each use four sentences, with 93 and 79 visible tokens, respectively. The rewrite refers to all four paintings. The deletion keeps three repeated transitions and one source sentence about \emph{Card-Playing Soldiers}.\par
+\end{samepage}
+
+\subsection{Artwork coverage and controlled sentence selection}
+\label{sec:source}
+
+Random deletion can keep several sentences about one artwork while removing all the source text for another work in the same room. In the original descriptions, the source text appears in display order, so we can trace each artwork sentence to the particular occurrence it describes, even if the same wording appears elsewhere. We define \emph{artwork coverage} as the number of displayed artwork occurrences whose source text is represented by at least one retained sentence. Headers, transitions and the lobby summary contribute only to the text budget.
+
+The four sentence-selection policies use the same room-level sentence budget at a given length. They differ in whether they must maximize artwork coverage and match the number of tokens the encoder sees.
+
+\begin{center}
+\small
+\textbf{Sentence-selection policies}\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Policy & \shortstack{Fixed\\sentence count} & \shortstack{Matched\\visible tokens} & \shortstack{Maximum\\coverage required} \\
+\midrule
+Random deletion & Yes & No & No \\
+Maximum-coverage selection & Yes & No & Yes \\
+Coverage-aware selection & Yes & Yes & Yes \\
+Coverage-agnostic selection & Yes & Yes & No \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+To compare random deletion with a policy designed to represent more artworks at the same sentence count, we used \emph{maximum-coverage selection}. In priority order, it takes one sentence per artwork until it reaches the room's sentence budget or represents every artwork with source text. If space remains, it takes further artwork sentences before considering headers or transitions.
+
+\label{sec:projection}
+Sentences vary in length, so descriptions with the same sentence count can expose CLIP to different amounts of text. To compare selection policies at the same input length, we also matched the number of \emph{visible tokens} in each room. This total counts the tokens that CLIP reads within its limit of 77 positions per sentence, including boundary tokens and excluding padding.
+
+At the short and long lengths, the generated room descriptions provided targets for both budgets. We used the same sentence count as random deletion, which already accounts for rooms with fewer original sentences than requested. At that count and with maximum coverage, only 7 of the 2,000 test exhibitions could match the long generated token target in every room. We therefore found the attainable token totals in each room and used the one closest to the generated target for both policies, taking the smaller total in a tie. Supplementary Sect.~S4 documents the feasibility calculation.
+
+With these shared budgets, \emph{coverage-aware selection} requires maximum coverage and scans the sentences in groups, one per artwork and one for headers and transitions. It orders the groups by their highest-priority sentence and scans each group's sentences in priority order. \emph{Coverage-agnostic selection} scans the sentences directly using the same underlying priority. Each policy takes a sentence if the remaining choices can still meet its constraints (Fig.~\ref{fig:construction}A--C). Table~\ref{tab:construction} reports the realized budgets and coverage across the test set.
+
+Maximum-coverage, coverage-aware and coverage-agnostic selection are deterministic. They use fixed hash-based priorities derived from the exhibition, room and sentence identifiers. All four policies return the retained sentences in their original order.
+
+\input{manuscript/sections/construction-displays}
+\input{manuscript/sections/construction-table}
+
+\subsection{Training configurations}
+\label{sec:training}
+
+For the original-only reference evaluated in this study, we trained HM3 using only the original descriptions of all 7,000 training exhibitions. Following the HM3 training procedure~\cite{macri2025hm3}, we used precomputed input features and trained for 25 epochs in batches of 64 exhibitions. With Adam, the learning rate started at $5\times10^{-4}$ and was multiplied by 0.75 every five epochs. For each configuration, we evaluated the final weights from three training runs.
+
+To help HM3 learn from different descriptions of the same exhibition, we varied the description each time the loader accessed an exhibition. Each eligible room had probability $1/2$ of using the original and probability $1/6$ of using each of the three alternative lengths. Rewrite training uses the generated room texts from Sect.~\ref{sec:constructions}. Random deletion training draws a fresh subset of original sentences whenever it selects a shorter length.
+
+Exhibition-level sampling draws a single variant for all eligible artwork rooms. It assembles the chosen room texts into a complete description in the same way as the evaluation does. Room-level sampling draws independently for each eligible room, so a description can cover one room in detail and another briefly. Both rewrite strategies use the same descriptions generated separately for each room. Though the per-room probabilities are identical, independent draws make complete descriptions of a single variant less frequent. Table~\ref{tab:training} summarizes the five principal full-data configurations.
+
+\begin{table}[!htbp]
+\caption{Principal HM3 training configurations using all 7,000 training exhibitions.}
+\label{tab:training}
+\centering
+\small
+\begin{tabular}{@{}l@{\hspace{2em}}l@{}}
+\toprule
+Training descriptions & Sampling \\
+\midrule
+Original only & None \\
+Original and generated & Room \\
+Original and generated & Exhibition \\
+Original and randomly shortened & Room \\
+Original and randomly shortened & Exhibition \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To check whether the retrieval patterns recurred across differently trained models, we also included six configurations trained on nested subsets stratified by artwork type and number of rooms. At 25\%, 50\% and 75\% of the training split (1,750, 3,500 and 5,250 exhibitions), we included one original-only and one room-level rewrite configuration. The earlier series that supplied the reduced original-only models also supplied their full-data counterpart. Its three runs have separate weights and training records from the original-only reference in Table~\ref{tab:training}.
+
+\subsection{Evaluation protocol}
+\label{sec:evaluation}
+
+\subsubsection{Retrieval tasks and metrics}
+
+In text-to-scene retrieval, we vary the query description and search the same collection of exhibition scenes. In scene-to-text retrieval, we use the scene as the query and construct the entire collection of candidate descriptions using the specified policy (Fig.~\ref{fig:construction}D--E). In either direction, the collection contains one candidate for each exhibition in the evaluated split.
+
+We compute cosine similarities from L2-normalized embeddings in float32 and rank candidates in descending score order using PyTorch's CPU \texttt{argsort} with its default tie behavior. Exactly equal scores keep the order returned by that sort, which does not guarantee a stable order. Scores that differ at the recorded precision are ordered by their values. Supplementary Sect.~S8 documents the archived replay.
+
+Exact exhibition identification is the primary task, so the exact relevant set contains only the candidate paired with the query. Thematic retrieval provides a complementary measure by treating all candidates of the query's assigned artwork type as relevant, including the exact match. Following HM3~\cite{macri2025hm3}, for query exhibition $q$ we write $r_q(k)$ for the relevance indicator of the candidate at rank $k$. It equals one if the candidate is in the relevant set and zero otherwise. We write $Q(q)$ for the size of that set, which can vary with artwork type under thematic relevance, and $N_E$ for the number of candidates in the ranking.
+
+Recall at $K$ (R@$K$) measures the share of relevant candidates in the first $K$ positions. For exact retrieval, $Q(q)=1$ and recall indicates whether the paired candidate falls within those positions. Reciprocal rank (RR) uses its exact rank $\rho_q$ and gives higher scores to matches nearer the top.
+\[
+\mathrm{R@}K(q)=\frac{1}{Q(q)}\sum_{k=1}^{K}r_q(k),
+\qquad
+\mathrm{RR}(q)=\frac{1}{\rho_q}.
+\]
+We use $K=1$ in the reported experiments, so exact R@1 measures how often the paired candidate ranks first.
+
+Thematic average precision (AP) measures how high exhibitions of the assigned type appear in the ranking. It averages precision over the relevant ranks. Precision at rank $k$, $\mathrm{P@}k(q)$, is the fraction of relevant candidates among the first $k$.
+\[
+\mathrm{P@}k(q)=\frac{1}{k}\sum_{i=1}^{k}r_q(i),
+\qquad
+\mathrm{AP}(q)=\frac{1}{Q(q)}\sum_{k=1}^{N_E}\mathrm{P@}k(q)\,r_q(k).
+\]
+When only the exact match is relevant, AP reduces to the precision at rank $\rho_q$, which is $1/\rho_q$. Averaging AP under exact relevance, as in HM3, therefore gives mean reciprocal rank (MRR).
+
+We report exact R@1, exact MRR and thematic mean average precision (mAP) by averaging the corresponding scores across queries. Here $\operatorname{mean}_q$ gives each query equal weight.
+\[
+\mathrm{R@}1=\operatorname{mean}_q\,\mathrm{R@}1(q),
+\qquad
+\mathrm{MRR}=\operatorname{mean}_q\,\mathrm{RR}(q),
+\qquad
+\mathrm{mAP}=\operatorname{mean}_q\,\mathrm{AP}(q).
+\]
+For the equal-type summaries, we first average within each artwork type and then weight the types equally. We report all three metrics as percentages, with higher scores indicating better retrieval under the corresponding relevance rule. When we summarize a training configuration, the three runs have equal weight.
+
+\subsubsection{Principal evaluation}
+\label{sec:cohorts}
+
+The principal evaluation covered 12 configurations with three models each, for 36 models in total. These comprised the five principal full-data configurations, the six reduced-data configurations and the earlier full-data original-only counterpart (Sect.~\ref{sec:training}). For each model, we evaluated the original descriptions, the three generated versions and one fixed random deletion draw at each target length. Each deletion draw used key 42 and a separate seed for each exhibition and length. The model weights and exhibition identities stayed fixed as the descriptions varied. We evaluated both retrieval directions on the validation and test splits.
+
+The same evaluation inputs let us compare training choices directly. We compared the original-only reference and both full-data rewrite configurations on common original and generated inputs. At each sampling scope, we also compared rewrite and random deletion training on identical generated and randomly shortened inputs.
+
+\subsubsection{Representation and textual correspondence}
+\label{sec:eval-representation}
+
+To see whether models represent a rewrite similarly to its original, we computed the cosine similarity between each pair of text embeddings. We took the median across test exhibitions within each model and averaged the three medians per configuration. We also ranked all original test descriptions by cosine similarity to each generated query. A text correspondence hit occurs when the original of the same exhibition ranks first.
+
+To examine changes in scene rankings, we compared each query's cosine similarity to the intended scene with its highest similarity to any incorrect scene. The exact retrieval margin is the intended score minus the highest incorrect score. We measured how both scores changed when a generated query replaced its original, keeping the model and scene gallery fixed.
+
+\subsubsection{Controlled sentence-selection evaluation}
+\label{sec:eval-selection}
+
+In the focused test evaluation, we repeated random deletion at the short and long lengths to measure variation across draws. We compared these draws with maximum-coverage selection at the same sentence count. We then compared coverage-aware and coverage-agnostic selection with both budgets matched (Sect.~\ref{sec:source}).
+
+After examining the principal evaluation, we chose all three models from each of the two full-data room-level configurations for the follow-up. These configurations used the same training exhibitions and length probabilities, allowing us to examine sentence selection after training with either rewrites or random deletion. We also selected a half-data room-level rewrite model to revisit a case in which random deletion produced a relatively small difference in thematic mAP between short and long descriptions in scene-to-text retrieval. All seven models used the same controlled selections and the same ten additional random draws (keys 43--52) at each length in both retrieval directions. Comparisons across draws and models reuse the same test exhibitions.
+
+\subsubsection{Instance discrimination analysis}
+\label{sec:eval-discrimination}
+
+We used the rankings to examine competition within and across artwork types. We computed the within-type rank $w_q$ of the exact match by retaining only the thematically relevant candidates in their existing order. A within-type miss at rank one occurs when another candidate of the same type ranks ahead of the exact match. The counts of candidates ranked ahead of the exact match are $w_q-1$ for its own type and $\rho_q-w_q$ for other types. For the rewritten queries, we used this rank to describe misses among cases where the rewrite retrieved its paired text and the original query retrieved its scene at rank one.
+
+To examine whether thematic AP gains and exact rank losses occur together under sentence selection, we paired the long maximum-coverage and random deletion rankings for each exhibition, model, retrieval direction and draw. The paired counts describe repeated observations of the same test exhibitions across models and draws.

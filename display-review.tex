@@ -1,0 +1,20 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=12mm,bottom=12mm,hcentering,textwidth=31pc]{geometry}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/09A3-v1/}}
+\setlength{\parindent}{0pt}
+\newcommand{\reviewFigure}[3]{%
+  {\small\textit{HM3 development draft \quad|\quad Figure #1 at manuscript width}\par}
+  \medskip\includegraphics[width=\linewidth]{#2}\par
+  \medskip{\footnotesize\textbf{Figure #1. #3}\enspace\input{build/display-captions/#2}\par}%
+}
+\begin{document}
+\reviewFigure{2}{fig02_construction_endpoints}{Thematic retrieval by description construction.}
+\clearpage
+\reviewFigure{3}{fig03_selection_at_matched_budgets_b}{Thematic AP under matched construction budgets.}
+\clearpage
+\reviewFigure{4}{fig04_relevance_at_long_a}{Thematic and exact retrieval at long.}
+\end{document}

@@ -1,0 +1,111 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Retrieval with alternative descriptions}
+\label{sec:results-alternative}
+
+A user may know only a few details about an exhibition, whereas the original HM3 benchmark describes the artworks in each room in detail~\cite{macri2025hm3}. We used shorter rewrites of the benchmark texts as controlled alternatives to ask whether HM3 could still identify the intended exhibition and whether training with rewrites made retrieval less sensitive to the change in description.
+
+The original-only models were especially sensitive to rewritten queries. When we kept the weights and test scene gallery fixed, exact R@1 fell from 81.30\% on the original queries to below 2\% at each generated length (Table~\ref{tab:alternative-descriptions}). With short rewrites, the models retained considerable thematic retrieval capability even as exact identification deteriorated. Their exact R@1 was 1.32\% and thematic mAP was 69.45\%, compared with analytic random-ranking expectations of 0.05\% and 23.61\%, respectively, on the same gallery.
+
+At the long target sentence count, random deletion gave 30.87\% exact R@1 compared with 1.88\% for generation. The difference shows that the sentence target alone is insufficient to explain retrieval performance. The two constructions can differ in wording, retained details and the number of tokens the encoder sees.
+
+We used exhibition-level rewrite training as the primary trained reference. It exposes HM3 to complete descriptions assembled at a common level of detail across rooms, as in the evaluation. The hierarchical alternative samples a variant independently for each room. Both strategies use the same 7,000 training exhibitions and generated room texts. At each length, we evaluated the two strategies and the original-only models on the same queries and scene gallery.
+
+Both rewrite strategies improved exact retrieval on generated queries, and the preferred sampling strategy depended on the retrieval objective. On short test text queries, mean exact R@1 rose from 1.32\% with original-only training to 60.05\% with exhibition-level rewrite training. The three runs ranged from 1.00\% to 1.55\% and from 58.35\% to 62.60\%, respectively. Exhibition-level training led room-level training by 6.77 percentage points in this setting, and every exhibition-level run scored above every room-level run at the short length in both directions and on both splits. The gap narrowed at medium length, and at the long length the means were less than one percentage point apart in all four comparisons. For thematic retrieval, room-level training gave higher mean mAP on both splits, in both directions and for all seven description variants. On original test text queries, the original-only reference still gave the highest exact R@1.
+
+\begin{table}[!htbp]
+\caption{Test text-to-scene retrieval (\%) on common queries with a fixed scene gallery. Each score averages three runs of the indicated full-data configuration. R@1 measures exact retrieval and mAP measures thematic retrieval.}
+\label{tab:alternative-descriptions}
+\centering\small
+\input{tables/initial-results/tab_alternative_descriptions}
+\end{table}
+
+The benefit of seeing alternative descriptions during training depended on how the test queries were constructed. For each sampling scope, we compared rewrite and deletion training on the same generated queries and on the same randomly shortened queries. Averaged across the three lengths at exhibition level, rewrite training led on generated queries (64.09\% versus 18.04\% exact R@1), and deletion training led on randomly shortened queries (30.81\% versus 19.01\%). The room-level averages followed the same pattern (Supplementary Table~S10).
+
+Training with rewrites made the models less sensitive to changes in the descriptions. It brought the text representations closer together and reduced the drop in similarity to the intended scene, although the rewrites still missed some scenes. To see the effect on the scores, we replaced each original query with its long rewrite while keeping the model and scene gallery fixed (Sect.~\ref{sec:eval-representation}). The median cosine similarity to the paired original text averaged 0.483 across the original-only models and exceeded 0.92 under either rewrite strategy. For the original-only models, mean similarity to the intended scene fell by 0.444, compared with a decline of 0.051 for the highest-scoring incorrect scene, narrowing the retrieval margin. The intended score declined by only 0.024 with exhibition-level training and 0.017 with room-level training.
+
+With the exhibition-level rewrite reference, long rewrites retrieved the paired original text at rank one in 5,977 of 6,000 observations, while exact text-to-scene R@1 was 66.28\%. These observations count each of the 2,000 test exhibitions once per model across three models. To check for scene retrieval errors despite successful textual correspondence, we focused on cases where the rewrite retrieved its paired original text and the original description retrieved its scene, both at rank one. Of the 4,569 observations that met these conditions, 843 (18.45\%) had another scene of the same artwork type ranked above the intended scene when we used the rewrite. The rankings show that strong textual correspondence can coexist with difficulty identifying the intended exhibition among scenes of the same type.
+
+\subsection{Influence of description construction}
+\label{sec:results-construction}
+
+The effect of shortening depended on how the description was made and on what counted as a relevant result. Figure~\ref{fig:results-construction} shows this comparison for the three room-level rewrite models trained on the full split. We kept each model and the scene gallery fixed and varied the construction and length of the text query. The generated descriptions set the sentence targets for random deletion in each room.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/initial-results/fig02_description_construction}
+\caption{Test text-to-scene retrieval with generated and randomly shortened descriptions, averaged across the three full-data room-level rewrite checkpoints. (A) Exact R@1. (B) Thematic mAP. Squares show the fixed random deletion draw used in the principal evaluation. The horizontal dashed line gives performance with the original descriptions.}
+\label{fig:results-construction}
+\end{figure}
+
+Both constructions favored longer queries for exact retrieval in this example. Exact R@1 increased from short through medium to long with generation, though all three lengths remained below the original-description score. With random deletion, it rose from 2.23\% to 5.13\% and then to 47.58\%. The increase at each step under random deletion held for every model in the principal evaluation, on both splits and in both directions. The three generated lengths showed a less consistent progression, as the original-only results illustrate (Table~\ref{tab:alternative-descriptions}).
+
+For thematic retrieval, the two constructions favored opposite ends of the length range. Short generated queries gave the highest thematic mAP of the three generated lengths in Figure~\ref{fig:results-construction}, even as they found the exact match least often. With random deletion, thematic mAP rose from 62.80\% at short to 69.72\% at medium and 80.10\% at long. The short--long ordering for each construction held across all 36 models in the principal evaluation, on both splits and in both directions, whether queries or artwork types received equal weight. This ordering concerns the endpoints, as medium scores sometimes fell outside their range. For random deletion, the long version also led the short one in every additional test draw for the seven selected models in both directions.
+
+The two trends were less uniform across individual queries and artwork types. In the example in Fig.~\ref{fig:results-construction}, we averaged AP across the three models for each exhibition. For 1,023 of the 2,000 exhibitions, short rewrites outscored long rewrites and long deletion queries outscored short deletion queries. Historical and religious queries averaged higher AP with long rewrites (Supplementary Fig.~S1 and Table~S3).
+
+Even at the same sentence count, descriptions can differ in which artworks they represent and which details they retain.
+
+\FloatBarrier
+\subsection{Artwork coverage and controlled sentence selection}
+\label{sec:results-selection}
+
+A limited text budget can be used to retain more detail about individual artworks or to represent a broader range of the works on display. This trade-off motivated us to compare how policies that prioritize artwork coverage influence thematic retrieval and exact exhibition identification. We kept the weights of the seven selected room-level models fixed and evaluated the short and long descriptions in both retrieval directions (Sect.~\ref{sec:eval-selection}).
+
+\subsubsection{Selection at matched sentence counts}
+
+At a fixed sentence count per room, maximum-coverage selection improved thematic mAP for all seven models relative to each of the ten random draws, at both lengths and in both directions. Exact retrieval depended on the direction of search. For example, on short text queries with the three full-data room-level rewrite models, the policy reached 70.90\% thematic mAP, compared with 62.56--63.29\% across the draws. On the same rankings, exact R@1 fell to 1.98\%, from 2.12--2.60\% across those draws (Fig.~\ref{fig:results-selection}A).
+
+With short descriptions in the gallery, maximum coverage raised exact R@1 and MRR for every model relative to every random draw. With short descriptions as queries, each exact metric rose in some comparisons and fell in others. The thematic ordering across lengths under maximum coverage also depended on direction. All seven models favored long text queries. When the descriptions formed the gallery, the four rewrite-trained models favored short texts, while the three deletion-trained models favored long texts.
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\linewidth]{figures/training-coverage/fig03_artwork_coverage}
+\caption{Test retrieval with controlled sentence selection, averaged across the three full-data room-level rewrite models. (A) Maximum-coverage selection versus random deletion at the same sentence count, with text queries against a fixed scene gallery. Squares show the mean across ten random draws. (B) Coverage-aware versus coverage-agnostic selection at the same sentence and visible-token counts, shown in both retrieval directions.}
+\label{fig:results-selection}
+\end{figure}
+
+\subsubsection{Selection at matched sentence and visible-token counts}
+
+The short maximum-coverage descriptions contained more visible tokens than the randomly shortened ones. To compare how the policies used the same text budget, we evaluated coverage-aware and coverage-agnostic selection with both the sentence and visible-token counts fixed per room. Coverage-aware selection improved thematic mAP for all seven models at both lengths and in both directions. The gains were larger for short descriptions, while the effect on exact retrieval varied by length and retrieval direction.
+
+The larger thematic gains for short descriptions accompanied a wider gap in artwork coverage. At the short length, coverage-aware selection represented 45,833 of 48,068 artwork occurrences, compared with 28,241 under coverage-agnostic selection. At the long length, the two policies represented 48,026 and 46,006 occurrences, respectively (Table~\ref{tab:construction}). The selection policies also differ in which artwork details and structural sentences they retain. For example, coverage-aware selection retained fewer headers and transitions in short descriptions.
+
+With a gallery of short descriptions, both exact metrics improved alongside thematic mAP for all seven models under coverage-aware selection. With short text queries, the exact metrics improved for some models and fell for others. For the full-data room-level rewrite models, the coverage-aware policy raised thematic mAP from 65.11\% to 69.17\% on short text queries while exact R@1 fell from 2.50\% to 1.95\% (Fig.~\ref{fig:results-selection}B). At the long budget, thematic mAP rose by 0.20 to 0.35 percentage points, and each exact metric fell for six of the seven models in each direction. All absolute changes at the long budget were below two percentage points (Table~\ref{tab:matched-endpoints}).
+
+\begin{table}[!htbp]
+\caption{Matched-budget test results across seven models. Each cell shows the range of coverage-aware minus coverage-agnostic scores in percentage points, followed by the numbers of models with higher and lower scores (higher/lower). Scores give equal weight to all test queries.}
+\label{tab:matched-endpoints}
+\centering\small
+\input{tables/training-coverage/tab_matched_budget_outcomes}
+\end{table}
+
+The comparison with generated queries depended on what the models had seen during training. For short text queries, the three full-data room-level rewrite models reached 53.28\% exact R@1 with generation and 1.95\% with coverage-aware selection. For the three full-data room-level deletion models, the corresponding scores were 12.30\% and 13.65\%. Generation can change both the wording and the details of a description, and the comparison leaves open which properties account for the difference.
+
+\FloatBarrier
+\subsection{Thematic relevance and instance discrimination}
+\label{sec:results-relevance}
+
+Thematic gains and exact losses were more pronounced when we compared long maximum-coverage selections with random deletion. This comparison matches sentence counts per room and allows visible-token totals to differ. We used its rankings from the same seven models to examine whether better thematic retrieval and a worse exact rank occurred for the same exhibition (Sect.~\ref{sec:eval-discrimination}).
+
+Maximum coverage improved thematic mAP and lowered both exact measures in all 140 comparisons across seven models, two retrieval directions and ten draws. For example, with the three full-data deletion models and a fixed scene gallery, the intended exhibition ranked first for 33.27\% of queries under maximum coverage, down from 56.83--57.88\% across the ten random deletion draws (Fig.~\ref{fig:results-relevance}A). Exact MRR dropped from 68.79--69.72\% to 46.17\%, while thematic mAP rose from 85.49--85.77\% to 88.22\%.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/instance-discrimination/fig04_thematic_relevance}
+\caption{Test retrieval with long descriptions at equal sentence counts. Visible-token counts could differ. (A) Diamonds show maximum-coverage selection. Open squares and caps show the mean and range across ten random deletion draws. Full-data scores average three models, and half-data scores use one selected model. (B) Changes in exact rank among pairs with higher thematic AP in the shaded configuration. (C) Mean changes in candidate counts across all pairs in that configuration. The percentage range spans the three training configurations in both directions. Each percentage gives the share of pairs with a thematic AP gain and a worse exact rank in which the change in the same-type count exceeded the change for other types.}
+\label{fig:results-relevance}
+\end{figure}
+
+\begin{samepage}
+The averages could diverge even if the thematic gains and exact losses occurred on different queries. To see how often they occurred together, we paired the text-to-scene rankings for the same exhibition, model and draw in the full-data room-level deletion configuration. For each pair, we asked whether thematic AP increased under maximum-coverage selection and whether the intended exhibition moved up, stayed in place or moved down. Each of the 2,000 test exhibitions contributed a pair for every combination of three models and ten draws, yielding 60,000 paired observations.\par
+\end{samepage}
+
+Thematic AP improved in 42,265 of those pairs. Among these, the intended exhibition moved up in 4,402, stayed in place in 12,896 and moved down in 24,967 (59.07\%, Fig.~\ref{fig:results-relevance}B). The intended exhibition moved down in a majority of the pairs with a thematic gain in each of the ten draws.
+
+The rewritten queries in Sect.~\ref{sec:results-alternative} could miss the intended scene among exhibitions of the same artwork type. To see where competition changed when we varied sentence selection, we counted the same-type and other-type candidates ahead of the intended exhibition. Across all 60,000 pairs in the room-level deletion example, maximum coverage increased the number of same-type candidates ahead of the intended exhibition by 9.435 on average. The corresponding change for candidates of other types was 0.030 (Fig.~\ref{fig:results-relevance}C).
+
+We next restricted the comparison to pairs in which thematic AP rose and the intended exhibition moved down. In the room-level deletion example, the change in the count of same-type candidates exceeded the change for other types in 24,907 of the 24,967 pairs with both outcomes. The share ranged from 98.71\% to 99.76\% across the three training configurations in both retrieval directions. These rankings show how a search can improve at finding exhibitions of the right type while making the particular exhibition harder to identify among them. Which features of the descriptions or scenes account for the reordering remains open.
+
+\FloatBarrier

@@ -1,0 +1,29 @@
+\section{Retrieval Framework and Dataset}
+\label{sec:framework}
+
+\subsection{Exhibition retrieval in SAVAGE}
+
+A description of a multimedia exhibition can be used to search a collection of complete scenes for the intended exhibition. The reverse search starts with a scene and ranks the descriptions in the collection. Both tasks distinguish the intended match from other exhibitions of the same type. A description of a particular portrait exhibition, for example, has one exact match, while all portrait exhibitions count as thematically relevant. We use the benchmark and retrieval model introduced by Macrì et al.~\cite{macri2025hm3} to study how the construction of the descriptions affects these rankings.
+
+The SemArt Video Art Generated Exhibitions (SAVAGE) dataset contains 10,000 virtual exhibitions built in Unity. Each consists of a lobby followed by four to seven connected artwork rooms in visit order. The rooms display paintings from SemArt~\cite{garcia2018semart} and five-second video artworks generated from painting descriptions~\cite{macri2025hm3}. Each exhibition has a single assigned artwork type shared by all its displayed works. A video inherits the type of the painting from which it was derived. Following HM3, we write $(s_i,d_i,t_i)$ for the scene, its paired description and the assigned theme of exhibition $i$, with the artwork type serving as $t_i$.
+
+SAVAGE contains 7,000 training, 1,000 validation and 2,000 test exhibitions. Source paintings can recur within a split. The sets of source filenames are disjoint across splits, including the filenames of paintings linked to videos. The test exhibitions cover seven artwork types, namely genre, historical, landscape, mythological, portrait, religious and still life.
+
+\subsection{HM3 architecture and learning objective}
+
+Hierarchical Modeling of Multimedia Metaverses (HM3) maps $s_i$ and $d_i$ to vectors $x_i$ and $y_i$ in a shared embedding space. The scene branch first represents the contents of each room and then combines the rooms in visit order. The text branch follows the same visit order through a sequence of sentence features. Retrieval ranks candidates by the cosine similarity of the resulting exhibition and description vectors.
+
+The scene branch uses four wall screenshots per room and a feature vector for each video artwork in the room. CLIP ViT-B/32 supplies the screenshot features~\cite{radford2021clip}. The screenshots show title and author placeholders for videos, whose content enters through a separate feature bank registered as CLIP4Clip ViT-B/32~\cite{luo2022clip4clip,macri2025hm3}. The room encoder $f_{\mathrm{room}}$ applies a learned projection and rectification to each stream and averages the features within each stream. It concatenates and projects the two pooled vectors to obtain a room representation. The exhibition encoder $f_{\mathrm{exhib}}$ reads the ordered room vectors with a bidirectional gated recurrent unit (GRU) and averages its two final hidden states to give $x_i$.
+
+The original description begins with a lobby summary and then describes the artwork rooms in visit order. Each room starts with a header, followed by a transition and the source text for each displayed work in display order. The source text is the SemArt description for a painting and the video generation description for a clip. CLIP ViT-B/32 encodes each stored sentence individually. The description encoder $f_{\mathrm{text}}$ takes the resulting sequence across all rooms and averages the final hidden states of a separate bidirectional GRU to give $y_i$. Both $x_i$ and $y_i$ have 256 dimensions.
+
+The theme-aware training objective encourages the exact scene--description pair to score above other candidates. The original HM3 study showed that the choice of objective affected exact and thematic retrieval~\cite{macri2025hm3}. We use its two-component loss, which requires a larger similarity margin for candidates of a different theme than for candidates of the same theme. For an anchor embedding $a$, its paired embedding $p$ and a negative embedding $n$, the triplet loss penalizes a shortfall from the required margin $\Delta$.
+\[
+L_{\Delta}(a,p,n)=\max\bigl(0,\operatorname{sim}(a,n)-\operatorname{sim}(a,p)+\Delta\bigr),
+\]
+where $\operatorname{sim}$ denotes cosine similarity. For each eligible ordered pair of exhibitions $i,j$ in a batch, the loss uses $x_i$ as the anchor with negative $y_j$ and $y_i$ as the anchor with negative $x_j$. The different-theme negative term $L_{\mathrm{DTN}}$ averages these losses over pairs with $t_i\ne t_j$ and uses $\Delta_{\mathrm{DTN}}=0.25$. The same-theme negative term $L_{\mathrm{STN}}$ averages over distinct exhibitions with $t_i=t_j$ and uses $\Delta_{\mathrm{STN}}=0.15$. Each average includes zero losses, and an empty group contributes zero. The two terms enter the compound loss as
+\[
+\mathcal{L}=(1-\alpha)L_{\mathrm{DTN}}+\alpha L_{\mathrm{STN}},
+\qquad \alpha=0.05 .
+\]
+At equal margins, the standard all-negative triplet loss weights these group means by their shares of the eligible pairs.

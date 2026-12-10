@@ -1,0 +1,22 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\input{manuscript/preamble}
+\begin{document}
+
+\title[Description Construction in Exhibition Retrieval]{Description Construction and Instance Discrimination in Multimedia Exhibition Retrieval}
+% Author names, affiliations and correspondence are pending author review.
+\abstract{Someone searching for a multimedia exhibition may recall a few works or subjects, even when the exhibition spans several rooms and media. We extend the SemArt Video Art Generated Exhibitions (SAVAGE) benchmark with 30{,}000 benchmark-derived rewrites at three intended levels of detail for all 10{,}000 exhibitions. To study retrieval from shorter and more varied descriptions, we evaluated Hierarchical Modeling of Multimedia Metaverses (HM3) on these texts. On short test rewrites, exact text-to-scene recall at rank one (R@1) rose from 1.32\% with original-only training to 60.05\% with exhibition-level rewrite training, using the same training exhibitions. Aggregate thematic retrieval, which treats exhibitions of the same artwork type as relevant, favored short over long rewrites and long over short randomly shortened descriptions. At fixed model weights and matched sentence and encoder-visible token budgets, a policy designed to represent more artworks improved thematic retrieval. At the long budget these gains were small, and exact retrieval scores declined for most models. A separate comparison of long descriptions matched sentence counts and allowed visible-token totals to differ. When better thematic retrieval accompanied a worse exact rank, the increase in candidates ahead of the intended match came chiefly from the same artwork type. The results show how training descriptions and the details retained at evaluation shape what a retrieval system can find.}
+\keywords{Multimedia retrieval, Exhibition retrieval, Description construction, Source attribution, Instance discrimination}
+\maketitle
+\noindent\development{Development draft. Author and affiliation details pending.}\par
+
+\input{manuscript/sections/introduction}
+\input{manuscript/sections/related-work}
+\input{manuscript/sections/framework}
+\input{manuscript/sections/design}
+\input{manuscript/sections/results}
+\input{manuscript/sections/discussion}
+\input{manuscript/sections/conclusion}
+\input{manuscript/sections/declarations}
+
+\bibliography{references/hm3}
+\end{document}

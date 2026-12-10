@@ -1,0 +1,73 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+{\Large\bfseries Three descriptions of the same exhibition room\par}
+\smallskip
+SAVAGE test exhibition 8035, second artwork room\par
+\medskip
+
+\begin{minipage}[t]{.484\linewidth}
+  \includegraphics[width=\linewidth]{figures/description-example/8035-room2-02.png}\par
+  \smallskip\small
+  \textbf{Wall view 02.} \emph{Concert of Women} (Master of Female Half-lengths) and \emph{The Bull} (Paulus Potter), from left to right.
+\end{minipage}\hfill
+\begin{minipage}[t]{.484\linewidth}
+  \includegraphics[width=\linewidth]{figures/description-example/8035-room2-01.png}\par
+  \smallskip\small
+  \textbf{Wall view 01.} \emph{Tea} (James Tissot) and \emph{Card-Playing Soldiers} (Willem Cornelisz. Duyster), from left to right.
+\end{minipage}
+
+\medskip
+\hrule
+\medskip
+\textbf{Original}\enspace 12 sentences, 272 visible tokens\par
+\smallskip
+The second room contains four artworks, without any video.\par
+One of the room artworks is an image artwork has the following description.\par
+Both documentary and dramatic, The Bull by Paulus Potter is painted as a fact of life.\par
+One of the room artworks is an image artwork has the following description.\par
+This master was a Netherlandish artist who often painted young girls playing musical instruments or reading.\par
+His graceful, rather mannered style is close to that of Massys.\par
+The present scene depicting ladies making music - a kind of love allegory - includes the score of a chanson by Claudin de Sermissy (1490-1562), who composed music at the French court.\par
+One of the room artworks is an image artwork has the following description.\par
+In the popular imagination of the seventeenth-century Netherlands, soldiers were associated with a variety of diversions deemed unwholesome for the civilian population.\par
+This accounts for innumerable depictions of soldiers gambling as well as for the frequent portrayal of their pursuits involving women, frequently prostitutes.\par
+One of the room artworks is an image artwork has the following description.\par
+This painting depicts one of the figures of the painting Bad News, now in the National Museum of Wales, Cardiff.\par
+
+\medskip
+\hrule
+\medskip
+\begin{minipage}[t]{.484\linewidth}
+  \raggedright
+  \textbf{Short generated}\par
+  4 sentences, 93 visible tokens\par
+  \smallskip
+  The Bull by Paulus Potter is painted as a fact of life.\par
+  A second image shows ladies making music, a love allegory including the score of a chanson by Claudin de Sermissy.\par
+  A third image depicts soldiers gambling and pursuing women, reflecting seventeenth-century Dutch views on unwholesome diversions.\par
+  The fourth painting features one of the figures from Bad News, now in the National Museum of Wales, Cardiff.
+\end{minipage}\hfill
+\begin{minipage}[t]{.484\linewidth}
+  \raggedright
+  \textbf{Short random deletion (fixed draw 42)}\par
+  4 sentences, 79 visible tokens\par
+  \smallskip
+  One of the room artworks is an image artwork has the following description.\par
+  One of the room artworks is an image artwork has the following description.\par
+  In the popular imagination of the seventeenth-century Netherlands, soldiers were associated with a variety of diversions deemed unwholesome for the civilian population.\par
+  One of the room artworks is an image artwork has the following description.
+\end{minipage}
+
+\medskip
+\hrule
+\medskip
+{\small The archived original includes source text for all four paintings. The rewrite refers to all four in this example. The deletion keeps three transitions and one source sentence for \emph{Card-Playing Soldiers}. Sentence counts include stored headers and transitions. Visible-token counts include CLIP boundary tokens and exclude padding after the 77-position limit is applied to each sentence.\par}
+\end{document}

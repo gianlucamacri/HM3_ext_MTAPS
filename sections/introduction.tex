@@ -1,0 +1,16 @@
+\section{Introduction}
+
+Finding a complex multimedia environment from a text query requires matching a written description to an entire setting. The query may refer to several spaces and to different kinds of content within them. We study this problem in virtual art exhibitions, where paintings and videos are displayed across several rooms. Identifying the intended exhibition may depend on recognizing a combination of works that no single image or clip captures.
+
+In our previous work, we introduced Hierarchical Modeling of Multimedia Metaverses (HM3) and the SemArt Video Art Generated Exhibitions (SAVAGE) benchmark~\cite{macri2025hm3}. That study examined how to represent multimedia exhibitions hierarchically and how the training objective influences retrieval. It paired exhibitions with detailed descriptions of their contents in room order. These annotations provide a consistent basis for training and evaluation, but their median of 152 stored sentences illustrates the effort involved in supplying comparable detail during a search. Someone looking for an exhibition might describe a few subjects or works of interest and leave most of its contents unspecified.
+
+As a step toward studying more practical search inputs, we extend SAVAGE with three shorter, benchmark-derived rewrites for each exhibition. We use the inherited HM3 architecture and training objective to ask how changes in wording and detail affect representations and rankings at fixed model weights. We also test whether training with more varied descriptions of the same exhibitions improves retrieval on rewritten queries. The rewrites retain the benchmark's exhibition and room identifiers and split assignments, so each description can be evaluated against the same intended scene.
+
+The ability to identify an exhibition from a shorter description also depends on which details the text retains. A brief description that mentions portraits could fit several exhibitions. Details about who is depicted or which works appear together may help single out the intended one. With a fixed amount of text, describing one work more fully leaves less space to mention others. We therefore examine the rankings under two criteria. Thematic retrieval rewards placing exhibitions of the target artwork type near the top. Exact retrieval tracks the position of the intended exhibition itself.
+
+This study makes three contributions.
+\begin{enumerate}
+\item We extend SAVAGE with 30{,}000 alternative descriptions at three levels of detail, providing a reusable basis for training and evaluation across all 10{,}000 exhibitions.
+\item We characterize HM3's sensitivity to textual variation through its learned representations and retrieval failures, and show that training with rewrites recovers part of the loss in exact retrieval on rewritten queries.
+\item We compare how descriptions are constructed, including sentence-selection policies evaluated at matched sentence and encoder-visible token budgets. We show that choices that improve thematic retrieval can make exact exhibition identification harder.
+\end{enumerate}
