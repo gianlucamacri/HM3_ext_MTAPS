@@ -1,0 +1,62 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx,booktabs,amsmath,amssymb}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Online Resource 1 -- Description Construction and Instance Discrimination in Multimedia Exhibition Retrieval}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\graphicspath{{figures/09A3-v1/}}
+\newcommand{\suppTable}[2]{%
+  \begin{table}[!htbp]
+    \caption{#2}\label{tab:#1}
+    {\sffamily\fontsize{8.4}{11}\selectfont
+    \setlength{\tabcolsep}{3.3pt}\renewcommand{\arraystretch}{1.2}
+    \input{tables/09A3-v1/#1}}%
+    \par\smallskip\noindent\footnotesize\input{display-captions/#1}
+  \end{table}%
+}
+\newcommand{\suppFigure}[2]{%
+  \begin{figure}[!htbp]
+    \centering\includegraphics[width=\linewidth]{#1}
+    \caption{#2}\label{fig:#1}
+    \par\smallskip\raggedright\footnotesize\input{display-captions/#1}
+  \end{figure}%
+}
+\raggedbottom
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Online Resource 1\par}
+\medskip
+{\Large Description Construction and Instance Discrimination in Multimedia Exhibition Retrieval\par}
+\medskip
+Multimedia Tools and Applications\par
+\smallskip
+\textit{Development draft. Author names, affiliations and correspondence pending.}
+\end{center}
+\tableofcontents
+\clearpage
+\input{supplement/sections/s1-benchmark}
+\clearpage
+\input{supplement/sections/s2-principal}
+\clearpage
+\input{supplement/sections/s3-realizations}
+\clearpage
+\input{supplement/sections/s4-construction}
+\clearpage
+\input{supplement/sections/s5-paired}
+\clearpage
+\input{supplement/sections/s6-training}
+\clearpage
+\input{supplement/sections/s7-correspondence}
+\clearpage
+\input{supplement/sections/s8-provenance}
+\end{document}

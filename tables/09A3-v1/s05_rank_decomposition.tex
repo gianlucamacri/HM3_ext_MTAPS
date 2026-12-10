@@ -1,0 +1,53 @@
+% HM3 editable fragment. Requires booktabs. Set width at inclusion.
+\noindent\textbf{Mean change in predecessors and global rank, primary minus random}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+System & Direction & Recurring pairs & Same type & Different type & Global rank \\
+\midrule
+Room rewrite (full) & Text-to-scene & 60,000 & +3.570 & \ensuremath{-}0.046 & +3.524 \\
+Room deletion (full) & Text-to-scene & 60,000 & +9.435 & +0.030 & +9.465 \\
+Room rewrite (half, selected) & Text-to-scene & 20,000 & +3.394 & \ensuremath{-}0.069 & +3.326 \\
+Room rewrite (full) & Scene-to-text & 60,000 & +0.816 & \ensuremath{-}0.058 & +0.758 \\
+Room deletion (full) & Scene-to-text & 60,000 & +2.978 & +0.032 & +3.010 \\
+Room rewrite (half, selected) & Scene-to-text & 20,000 & +1.293 & \ensuremath{-}0.254 & +1.039 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\noindent\textbf{Pairs with an exact RR loss, partitioned by larger component change}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+System & Direction & \shortstack{Exact\\losses} & \shortstack{Same type\\larger} & \shortstack{Equal\\change} & \shortstack{Different\\type larger} & \shortstack{Same larger /\\AP gain + RR loss} & \shortstack{Share\\(\%)} \\
+\midrule
+Room rewrite (full) & Text-to-scene & 25,196 & 25,069 & 32 & 95 & 21,302/21,358 & 99.74 \\
+Room deletion (full) & Text-to-scene & 33,688 & 33,592 & 13 & 83 & 24,907/24,967 & 99.76 \\
+Room rewrite (half, selected) & Text-to-scene & 9,412 & 9,335 & 22 & 55 & 6,889/6,906 & 99.75 \\
+Room rewrite (full) & Scene-to-text & 20,952 & 20,640 & 63 & 249 & 20,546/20,804 & 98.76 \\
+Room deletion (full) & Scene-to-text & 26,044 & 25,857 & 55 & 132 & 25,421/25,571 & 99.41 \\
+Room rewrite (half, selected) & Scene-to-text & 8,797 & 8,595 & 23 & 179 & 8,264/8,372 & 98.71 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\noindent\textbf{Exhibition counterexamples}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Exhibition ID & Try / key & \shortstack{Random\\r / w} & \shortstack{Primary\\r / w} & \shortstack{AP gain\\(pp)} & \shortstack{Same\\\ensuremath{\Delta}} & \shortstack{Diff.\\\ensuremath{\Delta}} \\
+\midrule
+8636\_test\_TYPE\_mythological & 1 / 46 & 8 / 3 & 9 / 2 & +2.399 & \ensuremath{-}1 & +2 \\
+8199\_test\_TYPE\_historical & 0 / 45 & 2 / 2 & 3 / 2 & +5.718 & +0 & +1 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\smallskip\noindent The mythological example is full-data room rewrite, scene-to-text. The historical example is full-data room deletion, text-to-scene.\par
+
+\medskip
+
+\smallskip\noindent In selected half-data scene-to-text at key 44, mean changes are \ensuremath{-}0.077 same-type and \ensuremath{-}0.208 different-type predecessors, while MRR and R@1 decline by 2.891 and 3.000 pp, respectively.\par

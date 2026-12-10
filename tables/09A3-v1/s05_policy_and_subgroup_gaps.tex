@@ -1,0 +1,63 @@
+% HM3 editable fragment. Requires booktabs. Set width at inclusion.
+\noindent\textbf{Count-matched reference · Thematic AP}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+System & Direction & Signed attenuation (\%) & Undefined keys & Gen. \ensuremath{-} primary (pp) \\
+\midrule
+Room rewrite (full) & Text-to-scene & 11.8 to 14.8 & 0 & +16.560 \\
+Room deletion (full) & Text-to-scene & 43.4 to 47.0 & 0 & +6.587 \\
+Room rewrite (half, selected) & Text-to-scene & 17.0 to 22.9 & 0 & +9.494 \\
+Room rewrite (full) & Scene-to-text & 73.0 to 76.1 & 0 & +1.751 \\
+Room deletion (full) & Scene-to-text & 38.7 to 43.1 & 0 & +5.584 \\
+Room rewrite (half, selected) & Scene-to-text & 103.8 to 104.5 & 0 & \ensuremath{-}0.160 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\noindent\textbf{Count-and-visible-token-matched comparison · Exact short-minus-long contrast advantage (pp)}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+System & Direction & MRR & R@1 \\
+\midrule
+Room rewrite (full) & Text-to-scene & \ensuremath{-}0.354 & +0.300 \\
+Room deletion (full) & Text-to-scene & +1.787 & +1.183 \\
+Room rewrite (half, selected) & Text-to-scene & \ensuremath{-}1.813 & \ensuremath{-}1.350 \\
+Room rewrite (full) & Scene-to-text & +1.898 & +1.250 \\
+Room deletion (full) & Scene-to-text & +7.394 & +6.650 \\
+Room rewrite (half, selected) & Scene-to-text & +0.572 & \ensuremath{-}0.300 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\noindent\textbf{Full-data room rewrite, text-to-scene · Projected thematic AP contrast advantage by query subset}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Condition across both endpoints & Queries & Candidates & Advantage (pp) \\
+\midrule
+Full attributable credit feasible & 904 & 2,000 & +4.137 \\
+Full attributable credit infeasible & 1,096 & 2,000 & +3.398 \\
+All three budget and credit conditions feasible & 3 & 2,000 & +0.419 \\
+At least one budget or credit condition infeasible & 1,997 & 2,000 & +3.737 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\smallskip\noindent Among 2,000 test exhibitions, 904 can achieve full attributable credit at both endpoints. Only 3 meet count, exact generated visible total and full credit together in every room at both endpoints. Treat the three-query subgroup as descriptive.\par
+
+\medskip
+
+\smallskip\noindent Primary short-minus-long AP is negative in all seven text-to-scene checkpoints. Positive scene-to-text checkpoint cases: Room rewrite (full) try 0 +0.734 pp; Room rewrite (full) try 1 +0.722 pp; Room rewrite (full) try 2 +0.094 pp; Room rewrite (half, selected) try 1 +3.327 pp. Equal-type scene-to-text contrasts are +0.363 pp (Room rewrite (full)) and +3.470 pp (Room rewrite (half, selected)).\par
+
+\medskip
+
+\smallskip\noindent Full-data room deletion text-to-scene projected-aware short-minus-long AP by try: +0.043, +0.021, \ensuremath{-}1.244 pp. Family mean \ensuremath{-}0.394 pp. The mythological room-rewrite text-to-scene projected contrast advantage is \ensuremath{-}1.133 pp. The count-matched primary-minus-random contrast spans \ensuremath{-}1.206 to 2.010 pp in that subgroup.\par
+
+\medskip
+
+\smallskip\noindent Across the 14 checkpoint–direction cells, exact projected contrast advantage spans MRR \ensuremath{-}1.813 to 8.673 pp and R@1 \ensuremath{-}1.350 to 8.250 pp. In full-data room deletion text-to-scene, short MRR is 26.994\% for primary, within the random range 25.947–27.167\%.\par

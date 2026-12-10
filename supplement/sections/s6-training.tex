@@ -1,0 +1,9 @@
+\section{Training systems and historical boundary comparisons}
+\label{sec:s6}
+
+Table~\ref{tab:s06_training_boundaries} compares trained systems using common evaluation views. For each scope, the exact R@1 crossover subtracts the rewrite-minus-deletion system difference on deleted inputs from the analogous difference on generated inputs. Both differences use equal short, medium and long weights and three checkpoints per system. The exhibition-scope long-deletion row qualification shows why the crossover summarizes the three views collectively.
+
+The historical comparison extends the common-input comparison over the four nested training fractions, both scopes, validation and test, both directions, and actual generated short, medium and long views. Its 96 family comparisons per metric use a separate roster that overlaps the principal grid at full data and for the room-rewrite series at smaller fractions. Smaller fractions receive fewer nominal optimizer updates. The table gives the range and sign counts within each scope and fraction. Runtime, monitoring and stochastic histories constrain interpretation at the system level.
+
+The historical original-plus-long room mixtures used equal original and long exposure probabilities. The generated endpoint means reverse the short-over-long ordering of the principal grid at each of the three recorded durations. This comparison concerns generated test text-to-scene, and the 50- and 75-epoch summaries use saved final-event values. The per-run companion records the native metric selectors and limits of gallery provenance. The historical original-plus-long records support only the generated-endpoint boundary discussed in manuscript Sect.~5.1.
+\suppTable{s06_training_boundaries}{Common-input training-system comparisons and historical endpoints.}

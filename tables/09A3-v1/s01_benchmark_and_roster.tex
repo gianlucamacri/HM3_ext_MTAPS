@@ -1,0 +1,46 @@
+% HM3 editable fragment. Requires booktabs. Set width at inclusion.
+\noindent\textbf{SAVAGE exhibition census}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Assigned artwork type & Train & Validation & Test \\
+\midrule
+Genre & 613 & 90 & 176 \\
+Historical & 199 & 33 & 79 \\
+Interior & 162 & 29 & 0 \\
+Landscape & 960 & 122 & 317 \\
+Mythological & 671 & 92 & 180 \\
+Portrait & 1,291 & 176 & 349 \\
+Religious & 2,720 & 411 & 794 \\
+Still-life & 365 & 47 & 105 \\
+Study & 19 & 0 & 0 \\
+Total & 7,000 & 1,000 & 2,000 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\noindent\textbf{Principal and targeted checkpoint rosters}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Training strategy & Training fractions & Principal & Targeted \\
+\midrule
+Random deletion exhibition & 100\% & 3 & 0 \\
+Random deletion room & 100\% & 3 & 3 \\
+Generated exhibition & 100\% & 3 & 0 \\
+Generated room & 25\%, 50\%, 75\%, 100\% & 12 & 4 \\
+Original-only & 25\%, 50\%, 75\%, 100\% & 12 & 0 \\
+Original-only later matched & 100\% & 3 & 0 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\noindent\textbf{Implementation records}\par\smallskip
+
+\smallskip\noindent Generator qwen3.5:9b. Exactly three nonempty distinct strings; Qwen S < M < L <= O; no special tokens. Lobby text is copied. CLIP features use openai/clip-vit-base-patch32 with sentence segmentation.\par
+
+\smallskip\noindent Two separately averaged negative masks under the compound objective; equivalence to standard triplet loss is conditional. Runtime/library versions, monitoring, update budgets and gallery lineage vary across historical systems. Individual checkpoint, feature and gallery digests are indexed in the companion records.\par
+
+\smallskip\noindent Projected budget. Nearest attainable generated total at realized count and maximum coverage; lower total breaks ties. Separate short/long keys, fixed lobby, source order; archived key 42 separate.\par

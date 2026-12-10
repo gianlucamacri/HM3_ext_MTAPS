@@ -1,0 +1,51 @@
+% HM3 editable fragment. Requires booktabs. Set width at inclusion.
+\noindent\textbf{Query weighted}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+System & Direction & Key 42 & Min & Max & Mean & SD \\
+\midrule
+Room rewrite (full) & Text-to-scene & \ensuremath{-}17.301 & \ensuremath{-}17.502 & \ensuremath{-}16.843 & \ensuremath{-}17.183 & 0.232 \\
+Room deletion (full) & Text-to-scene & \ensuremath{-}6.155 & \ensuremath{-}6.497 & \ensuremath{-}5.707 & \ensuremath{-}6.053 & 0.253 \\
+Room rewrite (half, selected) & Text-to-scene & \ensuremath{-}8.779 & \ensuremath{-}9.016 & \ensuremath{-}8.153 & \ensuremath{-}8.626 & 0.260 \\
+Room rewrite (full) & Scene-to-text & \ensuremath{-}4.589 & \ensuremath{-}5.049 & \ensuremath{-}4.216 & \ensuremath{-}4.602 & 0.304 \\
+Room deletion (full) & Scene-to-text & \ensuremath{-}5.527 & \ensuremath{-}5.773 & \ensuremath{-}5.083 & \ensuremath{-}5.387 & 0.226 \\
+Room rewrite (half, selected) & Scene-to-text & \ensuremath{-}0.876 & \ensuremath{-}1.078 & \ensuremath{-}0.410 & \ensuremath{-}0.733 & 0.266 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\noindent\textbf{Equal type}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+System & Direction & Key 42 & Min & Max & Mean & SD \\
+\midrule
+Room rewrite (full) & Text-to-scene & \ensuremath{-}20.439 & \ensuremath{-}20.663 & \ensuremath{-}19.965 & \ensuremath{-}20.294 & 0.256 \\
+Room deletion (full) & Text-to-scene & \ensuremath{-}9.386 & \ensuremath{-}10.199 & \ensuremath{-}8.909 & \ensuremath{-}9.376 & 0.407 \\
+Room rewrite (half, selected) & Text-to-scene & \ensuremath{-}9.210 & \ensuremath{-}9.320 & \ensuremath{-}8.356 & \ensuremath{-}8.924 & 0.329 \\
+Room rewrite (full) & Scene-to-text & \ensuremath{-}6.095 & \ensuremath{-}6.823 & \ensuremath{-}5.589 & \ensuremath{-}6.199 & 0.426 \\
+Room deletion (full) & Scene-to-text & \ensuremath{-}6.998 & \ensuremath{-}7.600 & \ensuremath{-}6.413 & \ensuremath{-}6.955 & 0.361 \\
+Room rewrite (half, selected) & Scene-to-text & \ensuremath{-}1.823 & \ensuremath{-}2.193 & \ensuremath{-}1.140 & \ensuremath{-}1.670 & 0.400 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\noindent\textbf{Checkpoint variation at fixed archived key 42 (query weighted)}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+System & Direction & Min & Max & Mean & SD \\
+\midrule
+Room rewrite (full) & Text-to-scene & \ensuremath{-}17.590 & \ensuremath{-}16.742 & \ensuremath{-}17.301 & 0.484 \\
+Room rewrite (full) & Scene-to-text & \ensuremath{-}5.006 & \ensuremath{-}4.154 & \ensuremath{-}4.589 & 0.426 \\
+Room deletion (full) & Text-to-scene & \ensuremath{-}6.586 & \ensuremath{-}5.858 & \ensuremath{-}6.155 & 0.382 \\
+Room deletion (full) & Scene-to-text & \ensuremath{-}5.632 & \ensuremath{-}5.380 & \ensuremath{-}5.527 & 0.131 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\smallskip\noindent Positive subgroup contrasts in the selected half-data scene-to-text checkpoint recur for historical (3/10), landscape (10/10), portrait (3/10), religious (9/10). These are query subsets with the full test gallery retained.\par

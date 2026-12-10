@@ -1,0 +1,33 @@
+% HM3 editable fragment. Requires booktabs. Set width at inclusion.
+\noindent\textbf{Earlier comparison · Short versus long within a policy}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+System & Direction & RR gain & RR tie & RR loss & AP P25 & AP P50 & AP P75 \\
+\midrule
+Room rewrite (full) & Text-to-scene & 1 & 2 & 129 & \ensuremath{-}20.196 & \ensuremath{-}13.199 & \ensuremath{-}7.021 \\
+Room deletion (full) & Text-to-scene & 273 & 25 & 823 & \ensuremath{-}4.058 & 0.503 & 4.473 \\
+Room rewrite (half, selected) & Text-to-scene & 16 & 2 & 455 & \ensuremath{-}12.009 & \ensuremath{-}5.379 & \ensuremath{-}0.260 \\
+Room rewrite (full) & Scene-to-text & 84 & 16 & 948 & \ensuremath{-}2.687 & 0.106 & 3.024 \\
+Room deletion (full) & Scene-to-text & 155 & 33 & 500 & \ensuremath{-}3.645 & \ensuremath{-}0.992 & 0.419 \\
+Room rewrite (half, selected) & Scene-to-text & 216 & 45 & 1,356 & 0.146 & 1.587 & 5.127 \\
+Room rewrite (generated) & Text-to-scene & 264 & 327 & 590 & \ensuremath{-}2.576 & 0.971 & 5.736 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\noindent\textbf{B1 · Primary extraction versus random deletion at long}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+System & Direction & All pairs & AP gains & RR gain & RR tie & RR loss & Loss (\%) \\
+\midrule
+Room rewrite (full) & Text-to-scene & 60,000 & 50,685 & 11,371 & 17,956 & 21,358 & 42.14 \\
+Room deletion (full) & Text-to-scene & 60,000 & 42,265 & 4,402 & 12,896 & 24,967 & 59.07 \\
+Room rewrite (half, selected) & Text-to-scene & 20,000 & 14,309 & 4,645 & 2,758 & 6,906 & 48.26 \\
+Room rewrite (full) & Scene-to-text & 60,000 & 59,577 & 15,357 & 23,416 & 20,804 & 34.92 \\
+Room deletion (full) & Scene-to-text & 60,000 & 59,019 & 8,825 & 24,623 & 25,571 & 43.33 \\
+Room rewrite (half, selected) & Scene-to-text & 20,000 & 19,017 & 6,848 & 3,797 & 8,372 & 44.02 \\
+\bottomrule
+\end{tabular*}\par

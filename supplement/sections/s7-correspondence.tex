@@ -1,0 +1,7 @@
+\section{Textual correspondence and same-type competition}
+\label{sec:s7}
+
+Table~\ref{tab:s07_textual_correspondence} aligns rewrite-to-original text, original-text-to-scene and rewrite-to-scene outcomes on the same checkpoint and exhibition. Eligibility requires both a rewrite-to-original rank-one hit and an original-to-scene rank-one hit. The conditional columns give misses among eligible observations. The unconditional column counts eligible within-type misses over all observations. Within-type rank preserves the order of the global ranking.
+
+Among full-data room-rewrite checkpoints with a long rewrite query, 730 of 4,382 eligible observations missed even within the assigned type. Those same 730 misses represent 730 of all 6,000 checkpoint--exhibition observations. The text match was near saturation in this family (5,967 hits), and the eligibility requirement removed 11 of the 741 original-scene-hit observations with a within-type rewrite miss. Eligibility differs more strongly in the other training systems. The converse counts also include cases where a rewrite retrieves the scene at rank one despite a failure to retrieve the original text at rank one. The aligned counts describe where the diagnostics agree and where they diverge. The full directed grids and pretrained text controls accompany the display.
+\suppTable{s07_textual_correspondence}{Textual correspondence and aligned scene-retrieval outcomes.}

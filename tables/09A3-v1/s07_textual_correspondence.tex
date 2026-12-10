@@ -1,0 +1,32 @@
+% HM3 editable fragment. Requires booktabs. Set width at inclusion.
+\noindent\textbf{Rewrite-to-scene failures among aligned test observations}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+\shortstack{Training\\system} & View & \shortstack{Rewrite\ensuremath{\to}O\\hits} & \shortstack{O\ensuremath{\to}scene\\hits} & \shortstack{Both\\hit} & \shortstack{Global misses /\\both hit} & \shortstack{Within-type misses /\\both hit} & \shortstack{Eligible within-type\\misses / all observations} \\
+\midrule
+Full room rewrite & Short & 4,840 & 4,401 & 3,664 & 1,117 / 3,664 & 1,116 / 3,664 & 1,116 / 6,000 \\
+Full room rewrite & Medium & 5,529 & 4,401 & 4,136 & 1,055 / 4,136 & 1,055 / 4,136 & 1,055 / 6,000 \\
+Full room rewrite & Long & 5,967 & 4,401 & 4,382 & 730 / 4,382 & 730 / 4,382 & 730 / 6,000 \\
+Full room deletion & Short & 1,466 & 4,224 & 1,086 & 730 / 1,086 & 730 / 1,086 & 730 / 6,000 \\
+Full room deletion & Medium & 2,130 & 4,224 & 1,569 & 911 / 1,569 & 910 / 1,569 & 910 / 6,000 \\
+Full room deletion & Long & 4,518 & 4,224 & 3,238 & 1,901 / 3,238 & 1,900 / 3,238 & 1,900 / 6,000 \\
+Quarter room rewrite & Short & 1,878 & 740 & 314 & 201 / 314 & 201 / 314 & 201 / 6,000 \\
+Quarter room rewrite & Medium & 3,204 & 740 & 483 & 272 / 483 & 272 / 483 & 272 / 6,000 \\
+Quarter room rewrite & Long & 5,560 & 740 & 711 & 321 / 711 & 319 / 711 & 319 / 6,000 \\
+\bottomrule
+\end{tabular*}\par
+
+\medskip
+
+\noindent\textbf{Converse outcomes for long descriptions}\par\smallskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Training system & All & \shortstack{Global scene hit,\\text miss} & \shortstack{Global scene hit,\\O\ensuremath{\to}scene miss} & \shortstack{Text hit, both\\scene views miss} \\
+\midrule
+Full room rewrite & 6,000 & 13 & 312 & 1,278 \\
+Full room deletion & 6,000 & 33 & 98 & 1,185 \\
+Quarter room rewrite & 6,000 & 18 & 213 & 4,651 \\
+\bottomrule
+\end{tabular*}\par

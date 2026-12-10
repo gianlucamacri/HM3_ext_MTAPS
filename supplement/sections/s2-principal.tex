@@ -1,0 +1,11 @@
+\section{Principal evaluation and paired sensitivity}
+\label{sec:s2}
+
+Table~\ref{tab:s02_original_descriptions} gives the original-description baseline for both directions on the test split, averaged over the three checkpoints in each displayed full-data family. This establishes the scale of thematic AP and exact recall before any substitution of descriptions. The companion standalone grid also gives exact MRR and all original, generated and deletion views at checkpoint level on validation and test.
+
+Figure~\ref{fig:s02_interactions} links the aggregate opposition of the generated and archived deletion contrasts to their overlap within exhibitions. Its left panel shows the checkpoint--split means in each direction. The right panel follows the same exhibition across constructions in the full-data room-rewrite text-to-scene example, averaging checkpoint values before assignment to quadrants. A point above the diagonal has a positive interaction. The upper-left quadrant requires the stronger joint sign condition. Table~\ref{tab:s02_paired_sensitivity} shows how the overlap varies across cells and how the anchor estimates change with equal-type weighting. The conditional interval for the joint-sign share includes 50\%. Differences within $10^{-9}$ percentage points count as ties in the paired contrasts. The displayed percentile intervals use 4,000 within-type paired-ID draws with seed 60601, carrying aligned query values and checkpoints together and conditioning on the observed systems and galleries.
+
+The query-type omission checks retain all candidates. For the later full-data original-only system, the range in Table~\ref{tab:s02_paired_sensitivity} uses family-averaged aligned values before dropping one type at a time. The historical and religious subgroup reversals and the portrait omission exception delimit the interpretation of the complete-gallery mean signs.
+\suppTable{s02_original_descriptions}{Original-description evaluation on the principal cohort.}
+\suppFigure{s02_interactions}{Thematic short--long contrasts by checkpoint and by aligned exhibition.}
+\suppTable{s02_paired_sensitivity}{Paired thematic AP sensitivity to weighting and query composition.}
